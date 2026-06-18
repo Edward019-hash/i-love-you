@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I Love You - Edward-Night</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: linear-gradient(135deg, #2a0a1a 0%, #1a0520 50%, #2a0a1a 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Arial', cursive;
+            position: relative;
+        }
+        
+        /* Efecto de brillo en el fondo */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, rgba(255, 64, 129, 0.15) 0%, rgba(0,0,0,0) 70%);
+            pointer-events: none;
+        }
+        
+        #message {
+            position: absolute;
+            font-size: 4rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff4081, #ff80ab, #ff4081);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 30px rgba(255, 64, 129, 0.6);
+            z-index: 10;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            letter-spacing: 4px;
+            animation: glowPulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes glowPulse {
+            0%, 100% {
+                text-shadow: 0 0 20px rgba(255, 64, 129, 0.5);
+            }
+            50% {
+                text-shadow: 0 0 40px rgba(255, 64, 129, 0.9), 0 0 60px rgba(255, 128, 171, 0.5);
+            }
+        }
+        
+        .heart {
+            position: absolute;
+            pointer-events: none;
+            animation: float 4s ease-in-out infinite;
+            filter: drop-shadow(0 0 5px rgba(255, 64, 129, 0.5));
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg) scale(1);
+            }
+            50% {
+                transform: translateY(-25px) rotate(8deg) scale(1.1);
+            }
+        }
+        
+        /* Créditos */
+        .credits {
+            position: fixed;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255, 215, 215, 0.7);
+            font-family: 'Arial', cursive;
+            font-size: 12px;
+            z-index: 100;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 6px 18px;
+            border-radius: 30px;
+            backdrop-filter: blur(5px);
+            letter-spacing: 1px;
+            pointer-events: none;
+            white-space: nowrap;
+            border: 1px solid rgba(255, 64, 129, 0.3);
+        }
+        
+        .credits span {
+            color: #ff80ab;
+            font-weight: bold;
+        }
+        
+        /* Partículas flotantes adicionales */
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: #ff80ab;
+            border-radius: 50%;
+            opacity: 0;
+            animation: particleFloat 8s linear infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes particleFloat {
+            0% {
+                opacity: 0;
+                transform: translateY(0) scale(0);
+            }
+            20% {
+                opacity: 0.8;
+            }
+            80% {
+                opacity: 0.6;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100vh) scale(1.5);
+            }
+        }
+        
+        @media (max-width: 600px) {
+            #message {
+                font-size: 2.5rem;
+                letter-spacing: 2px;
+            }
+            .credits {
+                font-size: 9px;
+                white-space: nowrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="message">💖 I Love You 💖</div>
+    
+    <!-- Créditos hecho por Edward-Night -->
+    <div class="credits">
+        ✨ hecho con amor por <span>Edward-Night</span> ✨
+    </div>
+    
+    <script>
+        // Función Point similar a la de tu imagen
+        function Point(x, y) {
+            this.x = typeof x !== 'undefined' ? x : 0;
+            this.y = typeof y !== 'undefined' ? y : 0;
+        }
+        
+        Point.prototype.clone = function() {
+            return new Point(this.x, this.y);
+        };
+        
+        // Crear partículas de fondo
+        function createParticles() {
+            for (let i = 0; i < 60; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * window.innerWidth + 'px';
+                particle.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                particle.style.animationDelay = Math.random() * 10 + 's';
+                particle.style.width = (Math.random() * 4 + 2) + 'px';
+                particle.style.height = particle.style.width;
+                document.body.appendChild(particle);
+            }
+        }
+        
+        // Crear corazones
+        function createHearts() {
+            const colors = ['#ff4081', '#ff80ab', '#f50057', '#ff6b9d', '#ff9ec4'];
+            const heartShapes = [
+                '❤️', '💖', '💗', '💓', '💞', '💕', '❣️', '💘', '💝', '❤️‍🔥'
+            ];
+            
+            // Crear múltiples corazones por vez
+            const heartsCount = Math.floor(Math.random() * 5) + 3;
+            
+            for (let h = 0; h < heartsCount; h++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.innerHTML = heartShapes[Math.floor(Math.random() * heartShapes.length)];
+                    heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+                    heart.style.fontSize = (Math.random() * 25 + 20) + 'px';
+                    
+                    const startPos = new Point(
+                        Math.random() * window.innerWidth,
+                        window.innerHeight + 50
+                    );
+                    
+                    heart.style.left = startPos.x + 'px';
+                    heart.style.top = startPos.y + 'px';
+                    
+                    document.body.appendChild(heart);
+                    
+                    // Animación del corazón
+                    animateHeart(heart, startPos);
+                }, h * 150);
+            }
+        }
+        
+        function animateHeart(heart, startPos) {
+            const duration = Math.random() * 3000 + 5000;
+            const endPos = new Point(
+                startPos.x + (Math.random() * 250 - 125),
+                -50
+            );
+            
+            const startTime = performance.now();
+            
+            function moveHeart(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                
+                const currentX = startPos.x + (endPos.x - startPos.x) * progress;
+                const currentY = startPos.y + (endPos.y - startPos.y) * progress;
+                
+                heart.style.left = currentX + 'px';
+                heart.style.top = currentY + 'px';
+                
+                // Rotación y opacidad
+                heart.style.transform = `rotate(${progress * 360}deg) scale(${1 - progress * 0.5})`;
+                heart.style.opacity = 1 - progress;
+                
+                if (progress < 1) {
+                    requestAnimationFrame(moveHeart);
+                } else {
+                    heart.remove();
+                }
+            }
+            
+            requestAnimationFrame(moveHeart);
+        }
+        
+        // Generar corazones periódicamente
+        let lastHeartTime = 0;
+        function scheduleHearts(currentTime) {
+            if (!lastHeartTime || currentTime - lastHeartTime > 800) {
+                createHearts();
+                lastHeartTime = currentTime;
+            }
+            requestAnimationFrame(scheduleHearts);
+        }
+        
+        // Iniciar la animación
+        window.addEventListener('load', () => {
+            createParticles();
+            createHearts();
+            requestAnimationFrame(scheduleHearts);
+            
+            // Hacer el mensaje interactivo
+            const message = document.getElementById('message');
+            message.addEventListener('click', () => {
+                message.style.transform = 'scale(1.15)';
+                // Crear una explosión de corazones
+                for (let i = 0; i < 12; i++) {
+                    setTimeout(() => {
+                        const heart = document.createElement('div');
+                        heart.className = 'heart';
+                        heart.innerHTML = ['❤️', '💖', '💗', '💓', '💞', '💕'][Math.floor(Math.random() * 6)];
+                        heart.style.color = ['#ff4081', '#ff80ab', '#f50057'][Math.floor(Math.random() * 3)];
+                        heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                        heart.style.left = (event.clientX - 20 + Math.random() * 40) + 'px';
+                        heart.style.top = (event.clientY - 20 + Math.random() * 40) + 'px';
+                        document.body.appendChild(heart);
+                        
+                        setTimeout(() => {
+                            heart.style.opacity = '0';
+                            setTimeout(() => heart.remove(), 1000);
+                        }, 100);
+                    }, i * 50);
+                }
+                
+                setTimeout(() => {
+                    message.style.transform = 'scale(1)';
+                }, 200);
+            });
+        });
+        
+        // Redimensionar ventana - ajustar partículas
+        window.addEventListener('resize', () => {
+            const particles = document.querySelectorAll('.particle');
+            particles.forEach(p => p.remove());
+            createParticles();
+        });
+    </script>
+</body>
+</html>
